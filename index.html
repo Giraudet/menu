@@ -69,6 +69,7 @@ pre{white-space:pre-wrap;background:var(--chip);padding:10px;border-radius:8px;f
   <button id="tMenu">Menu</button>
   <button id="tList">Liste de courses</button>
   <button id="tCat">Tous les plats</button>
+  <button id="tView">Page de consultation</button>
 </div>
 <div id="view"></div>
 
@@ -364,6 +365,7 @@ $("tPlan").onclick=()=>{tab="plan";render()};
 $("tMenu").onclick=()=>{tab="menu";render()};
 $("tList").onclick=()=>{tab="list";render()};
 $("tCat").onclick=()=>{tab="cat";render()};
+$("tView").onclick=()=>{location.href="menu.html#"+iso(cur)};
 $("imp").onclick=()=>{try{const o=JSON.parse($("json").value);importData(o);cur=monday(parse(o.start));$("json").value="";$("msg").textContent=" Semaine enregistrée";render()}catch(e){$("msg").textContent=" JSON invalide : vérifie le format"}};
 function shareUrl(){
   const lim=iso(addDays(monday(new Date()),-7)),w={},p={},all=store("weeks")||{},pr=store("pres")||{};

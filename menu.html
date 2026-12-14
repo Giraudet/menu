@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu du jour</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6b4f">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#23302b;--muted:#66726c;--line:#ddd6c9;--accent:#2f6b4f;--chip:#e8efe9;--today:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#171c1a;--card:#1f2623;--ink:#ecefe9;--muted:#9aa8a0;--line:#33403a;--accent:#7fc4a0;--chip:#27332d;--today:#3a3523}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;line-height:1.5;padding-top:env(safe-area-inset-top,0)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:1.7rem;margin:0 0 4px}
+button,a.r{font-family:system-ui,sans-serif;font-size:.92rem}
+button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lbl{font-family:system-ui,sans-serif;font-size:1.05rem;font-weight:600;color:var(--accent);margin:0 0 14px;text-transform:capitalize}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.day.today{background:var(--today)}
+.day.dim{opacity:.6}
+.date{text-align:center;font-family:system-ui,sans-serif;line-height:1.1}
+.date b{display:block;font-size:1.6rem}
+.date span{font-size:.8rem;color:var(--muted)}
+.day h2{font-size:1.1rem;margin:0}
+.sm{color:var(--muted);font-family:system-ui,sans-serif;font-size:.85rem;margin:2px 0 0}
+a.r{display:inline-block;margin-top:6px;color:var(--accent);font-weight:600}
+.meal+.meal{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.empty{color:var(--muted);font-family:system-ui,sans-serif;padding:24px 0;text-align:center}
+.msg{color:var(--accent);margin-left:8px;font-family:system-ui,sans-serif;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Menu du jour</h1>
+<p class="lbl" id="lbl"></p>
+<div id="view"><p class="empty">Chargement…</p></div>
+<p><button id="copy">Envoyer le lien de cette page</button><span class="msg" id="msg"></span></p>
+<p class="sm" id="src"></p>
+<p class="sm">Page de consultation : rien ne peut être modifié ici.</p>
+<p class="sm"><a href="index.html">Ouvrir la gestion des menus</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const fr={day:"numeric",month:"short"};
+let D={w:{},p:{},l:{}},src="";
+
+function repo(){
+  const c=ls("sync")||{};if(c.repo)return c.repo;
+  const m=location.hostname.match(/^(.+)\.github\.io$/),seg=location.pathname.split("/")[1]||"";
+  return m?m[1]+"/"+(seg&&!seg.includes(".")?seg:m[1]+".github.io"):""}
+function meals(j){if(j&&("m" in j||"s" in j))return{m:j.m||null,s:j.s||null};const d=j&&j.plat&&j.plat!=="—"?j:null;return{m:d,s:d}}
+function url(x){const u=x.lien||D.l[x.plat];return /^https?:\/\//.test(u||"")?u:null}
+async function load(){
+  const L={w:ls("weeks")||{},p:ls("pres")||{},l:ls("links")||{}};
+  D=L;src="Données enregistrées sur cet appareil";
+  let remote=null;const r=repo();
+  try{if(r){const res=await fetch("https://api.github.com/repos/"+r+"/contents/data.json",{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});if(res.ok)remote=await res.json()}}catch(e){}
+  if(!remote){try{const res=await fetch("data.json",{cache:"no-store"});if(res.ok)remote=await res.json()}catch(e){}}
+  if(remote){D={w:Object.assign({},L.w,remote.w||{}),p:Object.assign({},L.p,remote.p||{}),l:Object.assign({},L.l,remote.l||{})};src="Menus à jour (synchronisés avec GitHub)"}
+  render()}
+function render(){
+  const t=new Date(),key=iso(monday(t)),n=(t.getDay()+6)%7,data=D.w[key],v=$("view");
+  const pr=D.p[key]||Array.from({length:7},()=>({m:0,mn:4,s:1,sn:4}));
+  $("lbl").textContent=t.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  $("src").textContent=src;
+  if(!data||!data[n]){v.innerHTML='<p class="empty">Pas encore de menu pour aujourd’hui.</p>';return}
+  const p=pr[n],ms=meals(data[n]),bl=[["m","Midi",p.m,p.mn],["s","Soir",p.s,p.sn]].filter(b=>b[2]);
+  if(!bl.length){v.innerHTML='<p class="empty">Pas de repas prévu aujourd’hui.</p>';return}
+  v.innerHTML=`<section class="day">`+bl.map(([k,lab,,np])=>{const x=ms[k];
+    if(!x)return `<div class="meal"><p class="sm"><b>${lab}</b> · ${np} pers.</p><h2>Pas de plat choisi</h2></div>`;
+    const u=url(x);
+    return `<div class="meal"><p class="sm"><b>${lab}</b> · ${np} pers.</p><h2>${esc(x.plat)}</h2><a class="r" href="${esc(u||"https://www.marmiton.org/recettes/recherche.aspx?aqt="+encodeURIComponent(x.plat))}" target="_blank" rel="noopener">${u?"Voir la recette":"Chercher une recette"}</a></div>`}).join("")+`</section>`;
+}
+$("copy").onclick=async()=>{
+  const u=location.origin+location.pathname;
+  try{if(navigator.share){await navigator.share({title:"Menus de la semaine",url:u});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(u);$("msg").textContent=" Lien copié"}catch(e){$("msg").textContent=" Copie impossible"}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+let last=iso(new Date());setInterval(()=>{const d=iso(new Date());if(d!==last){last=d;render()}},60000);
+load();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
