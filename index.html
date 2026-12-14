@@ -105,39 +105,67 @@ const SEED={"2026-11-16":[
 {plat:"Gratin de riz au thon",i:[["riz",300,"g"],["thon (boîtes)",2,""],["crème",20,"cl"],["fromage râpé",100,"g"]]},
 {plat:"Omelette aux pommes de terre et salade",i:[["œufs",8,""],["pommes de terre",400,"g"],["salade verte",1,""]]}]};
 const CAT=[
-{p:"Gratin de riz au thon et courgettes",t:"poisson",i:[["riz",300,"g"],["thon (boîtes)",2,""],["courgettes",3,""],["crème",10,"cl"],["fromage râpé",80,"g"]]},
-{p:"Pâtes au thon, tomate et haricots verts",t:"poisson",i:[["pâtes",350,"g"],["thon (boîtes)",2,""],["coulis de tomate (boîte)",1,""],["haricots verts",400,"g"],["oignon",1,""]]},
+{p:"Gratin de riz au thon et courgettes",t:"thon",z:"ea",i:[["riz",300,"g"],["thon (boîtes)",2,""],["courgettes",3,""],["crème",10,"cl"],["fromage râpé",80,"g"]]},
+{p:"Pâtes au thon, tomate et haricots verts",t:"thon",i:[["pâtes",350,"g"],["thon (boîtes)",2,""],["coulis de tomate (boîte)",1,""],["haricots verts",400,"g"],["oignon",1,""]]},
 {p:"Colin, pommes de terre vapeur et haricots verts",t:"poisson",i:[["filets de colin",600,"g"],["pommes de terre",800,"g"],["haricots verts",400,"g"],["citron",1,""]]},
-{p:"Salade de riz au thon et crudités",t:"poisson",i:[["riz",250,"g"],["thon (boîtes)",2,""],["tomates",4,""],["maïs (boîte)",1,""],["concombre",1,""]]},
+{p:"Salade de riz au thon et crudités",t:"thon",z:"pe",i:[["riz",250,"g"],["thon (boîtes)",2,""],["tomates",4,""],["maïs (boîte)",1,""],["concombre",1,""]]},
 {p:"Poulet aux champignons, riz et haricots verts",t:"volaille",i:[["poulet",600,"g"],["champignons",250,"g"],["crème",10,"cl"],["riz",300,"g"],["haricots verts",400,"g"]]},
-{p:"Poulet rôti, pommes de terre et carottes",t:"volaille",i:[["cuisses de poulet",800,"g"],["pommes de terre",800,"g"],["carottes",500,"g"],["ail (gousses)",3,""]]},
+{p:"Poulet rôti, pommes de terre et carottes",t:"volaille",z:"ahp",i:[["cuisses de poulet",800,"g"],["pommes de terre",800,"g"],["carottes",500,"g"],["ail (gousses)",3,""]]},
 {p:"Wok de poulet, légumes et riz",t:"volaille",i:[["poulet",500,"g"],["poêlée de légumes surgelée",600,"g"],["riz",300,"g"],["sauce soja (c. à soupe)",3,""]]},
-{p:"Hachis parmentier et salade verte",t:"boeuf",i:[["viande hachée",400,"g"],["pommes de terre",1000,"g"],["oignon",1,""],["carottes",2,""],["lait",20,"cl"],["salade verte",1,""]]},
-{p:"Chili con carne et riz",t:"boeuf",i:[["viande hachée",300,"g"],["haricots rouges (boîte)",1,""],["tomates concassées (boîte)",1,""],["poivron",1,""],["riz",250,"g"],["oignon",1,""]]},
+{p:"Hachis parmentier et salade verte",t:"boeuf",z:"ahp",i:[["viande hachée",400,"g"],["pommes de terre",1000,"g"],["oignon",1,""],["carottes",2,""],["lait",20,"cl"],["salade verte",1,""]]},
+{p:"Chili con carne et riz",t:"boeuf",z:"ahp",i:[["viande hachée",300,"g"],["haricots rouges (boîte)",1,""],["tomates concassées (boîte)",1,""],["poivron",1,""],["riz",250,"g"],["oignon",1,""]]},
 {p:"Spaghetti bolognaise et salade verte",t:"boeuf",i:[["spaghetti",400,"g"],["viande hachée",300,"g"],["tomates concassées (boîte)",1,""],["carottes",2,""],["oignon",1,""],["salade verte",1,""]]},
-{p:"Lentilles-saucisses et carottes",t:"porc",i:[["lentilles sèches",300,"g"],["saucisses",4,""],["carottes",3,""],["oignon",1,""]]},
-{p:"Gratin de chou-fleur, jambon et pommes de terre",t:"porc",i:[["chou-fleur",1,""],["tranches de jambon",4,""],["pommes de terre",600,"g"],["lait",40,"cl"],["farine",30,"g"],["fromage râpé",80,"g"]]},
+{p:"Lentilles-saucisses et carottes",t:"porc",z:"ahp",i:[["lentilles sèches",300,"g"],["saucisses",4,""],["carottes",3,""],["oignon",1,""]]},
+{p:"Gratin de chou-fleur, jambon et pommes de terre",t:"porc",z:"ahp",i:[["chou-fleur",1,""],["tranches de jambon",4,""],["pommes de terre",600,"g"],["lait",40,"cl"],["farine",30,"g"],["fromage râpé",80,"g"]]},
 {p:"Sauté de porc, carottes et riz",t:"porc",i:[["sauté de porc",500,"g"],["carottes",500,"g"],["riz",300,"g"],["oignon",1,""]]},
 {p:"Pizzas maison aux légumes et salade",t:"porc",i:[["pâtes à pizza",2,""],["coulis de tomate (boîte)",1,""],["jambon",100,"g"],["fromage râpé",150,"g"],["champignons",200,"g"],["poivron",1,""],["salade verte",1,""]]},
-{p:"Omelette, pommes de terre et salade de tomates",t:"œuf",i:[["œufs",8,""],["pommes de terre",400,"g"],["salade verte",1,""],["tomates",3,""]]},
-{p:"Quiche aux poireaux et salade",t:"œuf",i:[["pâte brisée",1,""],["poireaux",3,""],["œufs",3,""],["lait",20,"cl"],["fromage râpé",80,"g"],["salade verte",1,""]]},
+{p:"Omelette, pommes de terre et salade de tomates",t:"œuf",z:"pe",i:[["œufs",8,""],["pommes de terre",400,"g"],["salade verte",1,""],["tomates",3,""]]},
+{p:"Quiche aux poireaux et salade",t:"œuf",z:"ahp",i:[["pâte brisée",1,""],["poireaux",3,""],["œufs",3,""],["lait",20,"cl"],["fromage râpé",80,"g"],["salade verte",1,""]]},
 {p:"Riz cantonais aux petits pois",t:"œuf",i:[["riz",300,"g"],["œufs",4,""],["petits pois (boîte)",1,""],["carottes",2,""],["tranches de jambon",2,""]]},
 {p:"Curry de pois chiches, épinards et riz",t:"légumineuse",i:[["pois chiches (boîtes)",2,""],["épinards surgelés",500,"g"],["lait de coco",20,"cl"],["tomates concassées (boîte)",1,""],["oignon",1,""],["riz",300,"g"]]},
-{p:"Dahl de lentilles corail et riz",t:"légumineuse",i:[["lentilles corail",300,"g"],["carottes",2,""],["tomates concassées (boîte)",1,""],["lait de coco",20,"cl"],["oignon",1,""],["riz",250,"g"]]},
-{p:"Salade de lentilles, œufs durs et crudités",t:"légumineuse",i:[["lentilles sèches",300,"g"],["œufs",4,""],["tomates",3,""],["carottes",3,""],["oignon",1,""]]},
+{p:"Dahl de lentilles corail et riz",t:"légumineuse",z:"ahp",i:[["lentilles corail",300,"g"],["carottes",2,""],["tomates concassées (boîte)",1,""],["lait de coco",20,"cl"],["oignon",1,""],["riz",250,"g"]]},
+{p:"Salade de lentilles, œufs durs et crudités",t:"légumineuse",z:"pea",i:[["lentilles sèches",300,"g"],["œufs",4,""],["tomates",3,""],["carottes",3,""],["oignon",1,""]]},
 {p:"Colin, semoule et ratatouille",t:"poisson",i:[["filets de colin",600,"g"],["semoule",300,"g"],["ratatouille surgelée",800,"g"]]},
-{p:"Tarte au thon, tomates et courgettes, salade",t:"poisson",i:[["pâte brisée",1,""],["thon (boîtes)",2,""],["tomates",3,""],["courgettes",2,""],["œufs",3,""],["salade verte",1,""]]},
-{p:"Chili sin carne et riz",t:"légumineuse",i:[["haricots rouges (boîtes)",2,""],["maïs (boîte)",1,""],["tomates concassées (boîte)",1,""],["poivron",1,""],["oignon",1,""],["riz",250,"g"]]},
+{p:"Tarte au thon, tomates et courgettes, salade",t:"thon",z:"ea",i:[["pâte brisée",1,""],["thon (boîtes)",2,""],["tomates",3,""],["courgettes",2,""],["œufs",3,""],["salade verte",1,""]]},
+{p:"Chili sin carne et riz",t:"légumineuse",z:"ahp",i:[["haricots rouges (boîtes)",2,""],["maïs (boîte)",1,""],["tomates concassées (boîte)",1,""],["poivron",1,""],["oignon",1,""],["riz",250,"g"]]},
 {p:"Pâtes aux pois chiches, tomates et épinards",t:"légumineuse",i:[["pâtes",350,"g"],["pois chiches (boîte)",1,""],["épinards surgelés",400,"g"],["tomates concassées (boîte)",1,""],["ail (gousses)",2,""]]},
-{p:"Salade de pois chiches, feta et semoule",t:"légumineuse",i:[["pois chiches (boîtes)",2,""],["feta",200,"g"],["semoule",250,"g"],["tomates",3,""],["concombre",1,""]]},
-{p:"Poulet au curry, courgettes et riz",t:"volaille",i:[["poulet",600,"g"],["courgettes",3,""],["lait de coco",20,"cl"],["oignon",1,""],["riz",300,"g"]]},
-{p:"Escalopes de dinde, purée de pommes de terre et carottes",t:"volaille",i:[["escalopes de dinde",600,"g"],["pommes de terre",800,"g"],["carottes",500,"g"],["lait",10,"cl"]]},
-{p:"Frittata de légumes, pommes de terre et salade",t:"œuf",i:[["œufs",8,""],["pommes de terre",400,"g"],["courgettes",2,""],["poivron",1,""],["salade verte",1,""]]},
-{p:"Shakshuka aux œufs et semoule",t:"œuf",i:[["œufs",6,""],["tomates concassées (boîtes)",2,""],["poivron",2,""],["oignon",1,""],["semoule",250,"g"]]},
-{p:"Soupe de légumes, croque-monsieur et salade",t:"porc",i:[["pommes de terre",600,"g"],["carottes",3,""],["poireaux",2,""],["pain de mie (tranches)",8,""],["tranches de jambon",4,""],["fromage râpé",100,"g"],["salade verte",1,""]]}
+{p:"Salade de pois chiches, feta et semoule",t:"légumineuse",z:"pe",i:[["pois chiches (boîtes)",2,""],["feta",200,"g"],["semoule",250,"g"],["tomates",3,""],["concombre",1,""]]},
+{p:"Poulet au curry, courgettes et riz",t:"volaille",z:"ea",i:[["poulet",600,"g"],["courgettes",3,""],["lait de coco",20,"cl"],["oignon",1,""],["riz",300,"g"]]},
+{p:"Escalopes de dinde, purée de pommes de terre et carottes",t:"volaille",z:"ahp",i:[["escalopes de dinde",600,"g"],["pommes de terre",800,"g"],["carottes",500,"g"],["lait",10,"cl"]]},
+{p:"Frittata de légumes, pommes de terre et salade",t:"œuf",z:"ea",i:[["œufs",8,""],["pommes de terre",400,"g"],["courgettes",2,""],["poivron",1,""],["salade verte",1,""]]},
+{p:"Shakshuka aux œufs et semoule",t:"œuf",z:"pea",i:[["œufs",6,""],["tomates concassées (boîtes)",2,""],["poivron",2,""],["oignon",1,""],["semoule",250,"g"]]},
+{p:"Soupe de légumes, croque-monsieur et salade",t:"porc",z:"ahp",i:[["pommes de terre",600,"g"],["carottes",3,""],["poireaux",2,""],["pain de mie (tranches)",8,""],["tranches de jambon",4,""],["fromage râpé",100,"g"],["salade verte",1,""]]},
+{p:"Papillotes de colin, carottes, poireaux et riz",t:"poisson",z:"ahp",i:[["filets de colin",600,"g"],["carottes",3,""],["poireaux",2,""],["riz",250,"g"],["citron",1,""]]},
+{p:"Brandade de colin et salade verte",t:"poisson",z:"ahp",i:[["filets de colin",600,"g"],["pommes de terre",800,"g"],["lait",20,"cl"],["ail (gousses)",2,""],["fromage râpé",50,"g"],["salade verte",1,""]]},
+{p:"Gratin de colin, épinards et pommes de terre",t:"poisson",i:[["filets de colin",600,"g"],["épinards surgelés",500,"g"],["pommes de terre",700,"g"],["lait",30,"cl"],["farine",30,"g"],["fromage râpé",80,"g"]]},
+{p:"Pâtes au saumon et épinards",t:"poisson",i:[["pavés de saumon",400,"g"],["pâtes",350,"g"],["épinards surgelés",400,"g"],["crème",15,"cl"]]},
+{p:"Moules marinières et frites au four",t:"poisson",z:"ah",i:[["moules",2000,"g"],["pommes de terre",1000,"g"],["échalotes",2,""],["crème",10,"cl"]]},
+{p:"Blanquette de dinde, riz et carottes",t:"volaille",z:"ahp",i:[["dinde en morceaux",600,"g"],["carottes",500,"g"],["champignons",200,"g"],["riz",300,"g"],["crème",10,"cl"],["oignon",1,""]]},
+{p:"Poulet basquaise et riz",t:"volaille",z:"pea",i:[["cuisses de poulet",800,"g"],["poivrons",2,""],["tomates concassées (boîte)",1,""],["oignon",1,""],["riz",300,"g"]]},
+{p:"Poulet, petits pois-carottes et pommes de terre",t:"volaille",z:"pe",i:[["cuisses de poulet",800,"g"],["petits pois-carottes (boîte)",1,""],["pommes de terre",800,"g"],["oignon",1,""]]},
+{p:"Salade de pâtes, poulet et crudités",t:"volaille",z:"pe",i:[["pâtes",300,"g"],["poulet cuit",400,"g"],["tomates",4,""],["concombre",1,""],["maïs (boîte)",1,""]]},
+{p:"Pot-au-feu",t:"boeuf",z:"ah",i:[["viande à pot-au-feu",800,"g"],["pommes de terre",800,"g"],["carottes",500,"g"],["poireaux",3,""],["navets",2,""],["oignon",1,""]]},
+{p:"Tomates farcies et riz",t:"boeuf",z:"ea",i:[["tomates",8,""],["viande hachée",400,"g"],["riz",250,"g"],["oignon",1,""]]},
+{p:"Potée de chou, saucisses et pommes de terre",t:"porc",z:"ah",i:[["chou vert",1,""],["saucisses fumées",4,""],["pommes de terre",800,"g"],["carottes",3,""],["poireaux",2,""]]},
+{p:"Endives au jambon et pommes de terre",t:"porc",z:"ahp",i:[["endives",6,""],["tranches de jambon",4,""],["pommes de terre",800,"g"],["lait",40,"cl"],["farine",30,"g"],["fromage râpé",100,"g"]]},
+{p:"Tartiflette et salade verte",t:"porc",z:"ah",i:[["pommes de terre",1000,"g"],["reblochon",1,""],["lardons",150,"g"],["oignon",2,""],["crème",10,"cl"],["salade verte",1,""]]},
+{p:"Cassoulet express aux haricots blancs",t:"porc",z:"ah",i:[["haricots blancs (boîtes)",2,""],["saucisses de Toulouse",4,""],["tomates concassées (boîte)",1,""],["carottes",2,""],["oignon",1,""]]},
+{p:"Ratatouille, saucisses grillées et semoule",t:"porc",z:"ea",i:[["saucisses",4,""],["courgettes",2,""],["aubergine",1,""],["poivrons",2,""],["tomates",4,""],["semoule",250,"g"]]},
+{p:"Röstis de pommes de terre, œufs au plat et salade",t:"œuf",i:[["pommes de terre",800,"g"],["œufs",4,""],["salade verte",1,""],["oignon",1,""]]},
+{p:"Quiche aux épinards et chèvre, salade",t:"œuf",i:[["pâte brisée",1,""],["épinards surgelés",400,"g"],["œufs",3,""],["chèvre",100,"g"],["crème",10,"cl"],["salade verte",1,""]]},
+{p:"Salade d'épinards frais, œufs mollets et pommes de terre",t:"œuf",z:"pe",i:[["épinards frais",300,"g"],["œufs",6,""],["pommes de terre",600,"g"],["tomates",3,""]]},
+{p:"Pipérade, œufs et pommes de terre sautées",t:"œuf",z:"ea",i:[["poivrons",3,""],["tomates",4,""],["œufs",6,""],["pommes de terre",700,"g"],["oignon",1,""]]},
+{p:"Tajine de pois chiches, carottes et semoule",t:"légumineuse",z:"ahp",i:[["pois chiches (boîtes)",2,""],["carottes",4,""],["oignon",1,""],["tomates concassées (boîte)",1,""],["semoule",250,"g"]]},
+{p:"Falafels maison, semoule et salade de tomates",t:"légumineuse",z:"pe",i:[["pois chiches (boîtes)",2,""],["farine",40,"g"],["oignon",1,""],["semoule",250,"g"],["tomates",3,""],["salade verte",1,""]]},
+{p:"Soupe de lentilles et carottes, tartines de fromage",t:"légumineuse",z:"ah",i:[["lentilles corail",250,"g"],["carottes",4,""],["oignon",1,""],["pain (tranches)",8,""],["fromage râpé",100,"g"]]},
+{p:"Bolognaise de lentilles et spaghetti",t:"légumineuse",i:[["spaghetti",400,"g"],["lentilles corail",150,"g"],["tomates concassées (boîte)",1,""],["carottes",2,""],["oignon",1,""]]}
 ];
 const NONE={plat:"—",t:"",i:[]};
-const LIM={boeuf:1,porc:2,volaille:2,"œuf":2,poisson:3,"légumineuse":3};
+const LIM={boeuf:1,porc:2,volaille:2,"œuf":2,poisson:3,thon:1,"légumineuse":3};
+const fam=t=>t==="thon"?"poisson":t;
+const seasonOf=d=>{const m=d.getMonth()+1;return m<3||m===12?"h":m<6?"p":m<9?"e":"a"};
+const inSeason=(d,se)=>!d.z||d.z.includes(se);
+const SL={h:"hiver",p:"printemps",e:"été",a:"automne"};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function mk(d){return{plat:d.p,t:d.t,i:d.i,pers:4}}
 function meals(j){if(j&&("m" in j||"s" in j))return{m:j.m||null,s:j.s||null};const d=j&&j.plat&&j.plat!=="—"?j:null;return{m:d,s:d}}
@@ -145,18 +173,19 @@ const pack=d=>d&&CAT.some(x=>x.p===d.plat)?d.plat:d;
 function packDay(j){if(j&&("m" in j||"s" in j))return{m:pack(j.m),s:pack(j.s)};return j.plat!=="—"&&CAT.some(d=>d.p===j.plat)?j.plat:j}
 function ok(tags){
   const c={},k=tags.filter(Boolean).length,f=k>7?2:1;
-  for(let i=0;i<tags.length;i++){if(tags[i])c[tags[i]]=(c[tags[i]]||0)+1;if(i&&tags[i]&&tags[i]===tags[i-1])return false}
-  for(const t in LIM)if((c[t]||0)>LIM[t]*f)return false;
-  if((c.poisson||0)<(k>=10?3:k>=5?2:k>=3?1:0))return false;
+  for(let i=0;i<tags.length;i++){if(tags[i])c[tags[i]]=(c[tags[i]]||0)+1;if(i&&tags[i]&&fam(tags[i])===fam(tags[i-1]))return false}
+  for(const t in LIM)if((c[t]||0)>LIM[t]*(t==="thon"?1:f))return false;
+  if(((c.poisson||0)+(c.thon||0))<(k>=10?3:k>=5?2:k>=3?1:0))return false;
   if((c["légumineuse"]||0)<(k>=10?2:k>=4?1:0))return false;
   return true}
 function gen(key){
-  const pr=getPres(key),slots=[];
+  const pr=getPres(key),slots=[],se=seasonOf(addDays(parse(key),3));
   pr.forEach((p,n)=>{if(p.m)slots.push([n,"m"]);if(p.s)slots.push([n,"s"])});
-  let best=null;
-  for(let a=0;a<1000;a++){
-    const pick=shuffle(CAT).slice(0,slots.length);best=pick;
-    if(ok(pick.map(d=>d.t)))break}
+  let best=null,found=false;
+  for(const pool of [CAT.filter(d=>inSeason(d,se)),CAT]){
+    if(pool.length<slots.length)continue;
+    for(let a=0;a<1000&&!found;a++){const pick=shuffle(pool).slice(0,slots.length);best=pick;if(ok(pick.map(d=>d.t)))found=true}
+    if(found)break}
   const out=Array.from({length:7},()=>({m:null,s:null}));
   slots.forEach(([n,k],x)=>out[n][k]=mk(best[x]));
   const w=store("weeks")||{};w[key]=out;store("weeks",w);push("w",key,out)}
@@ -164,7 +193,7 @@ function swap(key,n,k){
   const w=store("weeks")||{},days=JSON.parse(JSON.stringify(weeks()[key])).map(j=>{const m=meals(j);return{m:m.m,s:m.s}});
   const used=new Set();days.forEach(j=>{if(j.m)used.add(j.m.plat);if(j.s)used.add(j.s.plat)});
   const seq=dd=>{const t=[];days.forEach((j,i)=>["m","s"].forEach(kk=>{const x=(i===n&&kk===k)?dd:j[kk];if(x)t.push(x.t||"")}));return t};
-  const cand=shuffle(CAT.filter(d=>!used.has(d.p)));
+  const se=seasonOf(addDays(parse(key),3)),cand=shuffle(CAT.filter(d=>!used.has(d.p))).sort((a,b)=>inSeason(b,se)-inSeason(a,se));
   const d=cand.find(d=>ok(seq(d)))||cand[0]||CAT[0];
   days[n][k]=mk(d);w[key]=days;store("weeks",w);push("w",key,days,n)}
 const $=id=>document.getElementById(id);
@@ -184,7 +213,7 @@ const portions=p=>(p.m?p.mn:0)+(p.s?p.sn:0);
 function importData(o){
   if(!o||!/^\d{4}-\d{2}-\d{2}$/.test(o.start)||!Array.isArray(o.jours)||o.jours.length!==7)throw new Error("Format invalide");
   o.jours.forEach(j=>{if(o.pers&&!j.pers)j.pers=o.pers});
-  const w=store("weeks")||{};w[iso(monday(parse(o.start)))]=o.jours;store("weeks",w);
+  const w=store("weeks")||{},k=iso(monday(parse(o.start)));w[k]=o.jours;store("weeks",w);push("w",k,o.jours);
 }
 (function fromHash(){
   if(location.hash.startsWith("#d=")){try{
@@ -282,7 +311,7 @@ function render(){
   if(tab==="plan"){
     v.innerHTML=pr.map((p,n)=>{const d=addDays(cur,n);
       const row=(k,nk,lab)=>`<div class="row"><label><input type="checkbox" data-d="${n}" data-k="${k}" ${p[k]?"checked":""}> ${lab}</label><input type="number" min="1" max="20" data-d="${n}" data-k="${nk}" value="${p[nk]}" aria-label="Personnes ${lab.toLowerCase()}"> pers.</div>`;
-      return `<section class="day${iso(d)===today?" today":""}">${dateBox(d)}<div>${row("m","mn","Midi")}${row("s","sn","Soir")}${data?mealsTxt(data[n],p):""}</div></section>`}).join("")+`<p><button id="gen" class="on">Générer les menus de la semaine</button><span class="msg" id="gm"></span></p><p class="sm">Les plats sont choisis parmi 30 recettes équilibrées (protéine, féculent, légumes), avec des protéines variées sur la semaine : poisson, légumineuses, peu de viande rouge et de charcuterie. Si midi et soir sont cochés le même jour, chaque repas a son propre plat. Cela remplace le menu de cette semaine.</p>`;
+      return `<section class="day${iso(d)===today?" today":""}">${dateBox(d)}<div>${row("m","mn","Midi")}${row("s","sn","Soir")}${data?mealsTxt(data[n],p):""}</div></section>`}).join("")+`<p><button id="gen" class="on">Générer les menus de la semaine</button><span class="msg" id="gm"></span></p><p class="sm">Les plats sont choisis parmi ${CAT.length} recettes équilibrées, de saison en priorité (protéine, féculent, légumes), avec des protéines variées sur la semaine : poisson, légumineuses, peu de viande rouge et de charcuterie. Si midi et soir sont cochés le même jour, chaque repas a son propre plat. Cela remplace le menu de cette semaine.</p>`;
     v.querySelectorAll("input").forEach(c=>c.onchange=()=>{
       const p=getPres(key),x=p[+c.dataset.d],k=c.dataset.k;
       x[k]=c.type==="checkbox"?(c.checked?1:0):Math.min(20,Math.max(1,parseInt(c.value)||1));
@@ -291,10 +320,10 @@ function render(){
     return;
   }
   if(tab==="cat"){
-    const F={poisson:"Poisson",volaille:"Volaille",boeuf:"Bœuf haché",porc:"Porc et charcuterie","œuf":"Œufs","légumineuse":"Légumineuses"};
-    const list=CAT.filter(d=>!catF||d.t===catF);
-    v.innerHTML=formHtml(F)+`<div class="tabs"><button data-f="" class="${catF?"":"on"}">Tous (${CAT.length})</button>${Object.keys(F).map(t=>`<button data-f="${t}" class="${catF===t?"on":""}">${F[t]}</button>`).join("")}</div>`+
-    list.map(d=>`<section class="day" style="grid-template-columns:1fr"><div><h2>${esc(d.p)}</h2><p class="sm">${F[d.t]} · quantités pour 4 personnes</p><ul class="ch">${d.i.map(x=>`<li>${esc(qty(x[1],x[2])+x[0])}</li>`).join("")}</ul><a class="r" href="${esc(link({plat:d.p}))}" target="_blank" rel="noopener">${hasLink({plat:d.p})?"Voir la recette":"Chercher une recette"}</a> <button data-lk="${esc(d.p)}">${hasLink({plat:d.p})?"Modifier le lien":"Mettre mon lien"}</button>${d.c?` <button data-del="${esc(d.p)}">Supprimer</button>`:""}</div></section>`).join("");
+    const F={poisson:"Poisson",thon:"Thon",volaille:"Volaille",boeuf:"Bœuf haché",porc:"Porc et charcuterie","œuf":"Œufs","légumineuse":"Légumineuses"};
+    const list=CAT.filter(d=>catF==="saison"?inSeason(d,seasonOf(new Date())):(!catF||d.t===catF));
+    v.innerHTML=formHtml(F)+`<div class="tabs"><button data-f="" class="${catF?"":"on"}">Tous (${CAT.length})</button>${Object.keys(F).map(t=>`<button data-f="${t}" class="${catF===t?"on":""}">${F[t]}</button>`).join("")}<button data-f="saison" class="${catF==="saison"?"on":""}">De saison</button></div>`+
+    list.map(d=>`<section class="day" style="grid-template-columns:1fr"><div><h2>${esc(d.p)}</h2><p class="sm">${F[d.t]} · ${d.z?d.z.split("").map(c=>SL[c]).join(", "):"toute l’année"} · quantités pour 4 personnes</p><ul class="ch">${d.i.map(x=>`<li>${esc(qty(x[1],x[2])+x[0])}</li>`).join("")}</ul><a class="r" href="${esc(link({plat:d.p}))}" target="_blank" rel="noopener">${hasLink({plat:d.p})?"Voir la recette":"Chercher une recette"}</a> <button data-lk="${esc(d.p)}">${hasLink({plat:d.p})?"Modifier le lien":"Mettre mon lien"}</button>${d.c?` <button data-del="${esc(d.p)}">Supprimer</button>`:""}</div></section>`).join("");
     v.querySelectorAll("button[data-f]").forEach(b=>b.onclick=()=>{catF=b.dataset.f;render()});
     v.querySelectorAll("button[data-lk]").forEach(b=>b.onclick=()=>{
       const p=b.dataset.lk,u=prompt("Adresse de la recette pour « "+p+" » (laisser vide pour la retirer) :",LK()[p]||"");
